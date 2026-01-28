@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英利发展</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        .container {
+            max-width: 450px;
+            margin: 0 auto;
+            background-color: #fff;
+            min-height: 100vh;
+            padding-bottom: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05); /* 轻微阴影增强立体感 */
+            border-radius: 8px; /* 容器圆角 */
+            overflow: hidden;
+        }
+        /* 品牌栏 - 背景改为RGB(0,91,172)，字体改为RGB(241,155,16) */
+        .brand-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 16px; /* 微调内边距适配logo */
+            background-color: rgb(0, 91, 172); /* 品牌栏背景色 */
+            border-bottom: 1px solid #e5e9ef;
+        }
+        /* 商标样式 - 尺寸适配品牌栏 */
+        .brand-logo {
+            width: 80px; /* 核心：控制logo宽度，高度自动等比缩放 */
+            height: auto; /* 保持图片比例 */
+            object-fit: contain; /* 防止图片变形 */
+        }
+        .lang-select {
+            font-size: 14px;
+            color: rgb(241, 155, 16); /* 中文/EN字体颜色 */
+            cursor: pointer; /* 增加鼠标指针样式，提示可点击 */
+            font-weight: 500;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        .lang-select:hover {
+            background-color: rgba(255, 255, 255, 0.1); /* 鼠标悬浮背景高亮 */
+        }
+        /* 主图区域 - 建筑效果图 */
+        .hero-banner {
+            width: 100%;
+            height: 160px;
+            background: url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/ea10e5acd0644c0c87c55064ef8e2c5f.png~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202601220829089F2AB3B56181CA05C2FC&rrcfp=dafada99&x-expires=2085265749&x-signature=ldpwnDjO2l9REf%2B9Zcq8OWJ48VQ%3D') no-repeat center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        /* 半透明蓝底遮罩，保证文字清晰 */
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(22, 93, 255, 0.3);
+        }
+        .hero-text {
+            position: relative;
+            z-index: 1;
+        }
+        /* 功能图标栏 - 蓝橙色风格 */
+        .function-icons {
+            display: flex;
+            justify-content: space-around;
+            padding: 16px 0;
+            background-color: #fff;
+            border-bottom: 1px solid #e5e9ef;
+        }
+        .icon-link {
+            text-decoration: none; /* 清除链接下划线 */
+            /* 确保a标签占满整个图标项区域 */
+            display: block;
+            width: 100%;
+        }
+        .icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #333;
+            cursor: pointer; /* 鼠标悬浮显示指针，提示可点击 */
+            width: 80px; /* 固定宽度，避免文字长度影响布局 */
+            text-align: center; /* 文字居中对齐 */
+            line-height: 1.2; /* 行高优化，适配英文换行 */
+            padding: 8px 4px;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+        .icon-item:hover {
+            background-color: #f0f5ff; /* 图标项悬浮背景色 */
+        }
+        /* 蓝橙色图标样式：交替使用蓝色/橙色边框+图标色 */
+        .icon-item .icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 6px; /* 微调图标与文字间距 */
+            font-size: 16px;
+            /* 确保图标居中，不受文字影响 */
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* 第1个图标：蓝色 */
+        .icon-item:nth-child(1) .icon {
+            border: 1px solid #165DFF;
+            color: #165DFF;
+        }
+        /* 第2个图标：橙色 */
+        .icon-item:nth-child(2) .icon {
+            border: 1px solid #FF7D00;
+            color: #FF7D00;
+        }
+        /* 第3个图标：蓝色 */
+        .icon-item:nth-child(3) .icon {
+            border: 1px solid #165DFF;
+            color: #165DFF;
+        }
+        /* 第4个图标：橙色 */
+        .icon-item:nth-child(4) .icon {
+            border: 1px solid #FF7D00;
+            color: #FF7D00;
+        }
+        /* 悬浮交互：对应颜色背景变浅 */
+        .icon-item:nth-child(1):hover .icon {
+            background-color: #E8F3FF;
+        }
+        .icon-item:nth-child(2):hover .icon {
+            background-color: #FFF5E8;
+        }
+        .icon-item:nth-child(3):hover .icon {
+            background-color: #E8F3FF;
+        }
+        .icon-item:nth-child(4):hover .icon {
+            background-color: #FFF5E8;
+        }
+        /* 模块标题 */
+        .section-title {
+            padding: 12px 16px;
+            background-color: #f5f7fa;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 1px solid #e5e9ef;
+            border-top: 1px solid #e5e9ef; /* 增加上边框，分隔模块 */
+        }
+        /* 防伪信息模块 */
+        .anti-counterfeit {
+            background-color: #fff;
+            padding: 0; /* 取消内边距，由行元素控制 */
+            border-bottom: 1px solid #e5e9ef;
+        }
+        .anti-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px; /* 行内边距 */
+            margin-bottom: 0; /* 取消外边距 */
+        }
+        /* 交替行背景色 - 组件信息模块 */
+        .anti-item:nth-child(odd) {
+            background-color: #ffffff; /* 奇数行白色 */
+        }
+        .anti-item:nth-child(even) {
+            background-color: #f8f9fa; /* 偶数行浅灰色 */
+        }
+        .anti-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+        .anti-value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+        /* 移除model-value的特殊颜色，统一为anti-value的颜色 */
+        .model-value {
+            color: #333;
+            font-weight: 500;
+        }
+        /* 电气参数模块 */
+        .electrical-params {
+            background-color: #fff;
+            padding: 0; /* 取消内边距，由行元素控制 */
+            border-bottom: 1px solid #e5e9ef;
+        }
+        .param-item {
+            display: flex;
+            align-items: flex-start; /* 改为flex-start，适配多行文本对齐 */
+            justify-content: space-between;
+            padding: 8px 16px; /* 行内边距 */
+            margin-bottom: 0; /* 取消外边距 */
+        }
+        /* 交替行背景色 - 电气参数模块 */
+        .param-item:nth-child(odd) {
+            background-color: #ffffff; /* 奇数行白色 */
+        }
+        .param-item:nth-child(even) {
+            background-color: #f8f9fa; /* 偶数行浅灰色 */
+        }
+        .param-label {
+            font-size: 14px;
+            color: #666;
+            flex-shrink: 0; /* 防止标签被压缩 */
+            font-weight: 500;
+        }
+        .param-value {
+            font-size: 14px;
+            color: #333;
+            text-align: right; /* 右对齐 */
+            flex-wrap: wrap;
+            max-width: 50%; /* 限制数值宽度，避免换行混乱 */
+        }
+        /* 组件信息模块 */
+        .module-info {
+            background-color: #fff;
+            padding: 0; /* 取消内边距，由行元素控制 */
+            border-bottom: 1px solid #e5e9ef;
+        }
+        /* 公司信息模块 */
+        .company-info {
+            background-color: #fff;
+            padding: 0; /* 取消内边距，由行元素控制 */
+            border-bottom: 1px solid #e5e9ef;
+        }
+        .company-info p {
+            padding: 8px 16px; /* 行内边距 */
+            margin-bottom: 0; /* 取消外边距 */
+            font-size: 14px;
+            color: #666;
+        }
+        /* 交替行背景色 - 公司信息模块 */
+        .company-info p:nth-child(odd) {
+            background-color: #ffffff; /* 奇数行白色 */
+        }
+        .company-info p:nth-child(even) {
+            background-color: #f8f9fa; /* 偶数行浅灰色 */
+        }
+        .company-info a {
+            color: #165DFF;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .company-info a:hover {
+            text-decoration: underline; /* 链接悬浮下划线 */
+        }
+        /* 认证信息模块 - 新图标样式调整 */
+        .cert-info {
+            background-color: #fff;
+            padding: 16px;
+        }
+        .cert-logo {
+            display: flex;
+            gap: 10px;
+            margin: 12px 0;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center; /* 图标居中 */
+            padding: 8px;
+            background-color: #f8f9fa; /* 图标区域背景色 */
+            border-radius: 6px;
+        }
+        .cert-logo img {
+            height: 40px; /* 适配新图标尺寸 */
+            object-fit: contain;
+            padding: 4px;
+            background-color: #fff; /* 图标背景白色 */
+            border-radius: 4px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 品牌栏 -->
+        <div class="brand-bar">
+            <!-- 替换为英利商标图片 - 更新路径 -->
+            <img src="C:\Users\33474\Desktop\yingli\yingliwangye7.0\yinglishangbiao.png" alt="英利商标" class="brand-logo">
+            <div class="lang-select" id="langSwitch">中文 / EN</div>
+        </div>
+        <!-- 主图横幅 - 清空文字内容 -->
+        <div class="hero-banner">
+            <div class="hero-text"></div>
+        </div>
+        <!-- 功能图标 - 蓝橙色风格 -->
+        <div class="function-icons">
+            <!-- 1. 产品防伪（蓝色） -->
+            <a href="https://ylnyph.yinglicloud.com/pclogin/query" target="_blank" class="icon-link">
+            <div class="icon-item">
+                <div class="icon">🔒</div>
+                <span class="lang-text" data-zh="产品防伪" data-en="Product Anti-Counterfeiting">产品防伪</span>
+            </div>
+            </a>
+            <!-- 2. 安装手册（橙色） -->
+            <a href="https://file.yinglisolar.com/2025/10/27/1761526553304.pdf" target="_blank" class="icon-link">
+                <div class="icon-item">
+                    <div class="icon">🔧</div>
+                    <span class="lang-text" data-zh="安装手册" data-en="Installation Manual">安装手册</span>
+                </div>
+            </a>
+            <!-- 3. 产品手册（蓝色） -->
+            <a href="https://file.yinglisolar.com/2025/11/19/1763541363976.pdf" target="_blank" class="icon-link">
+                <div class="icon-item">
+                    <div class="icon">📄</div>
+                    <span class="lang-text" data-zh="产品手册" data-en="Product Manual">产品手册</span>
+                </div>
+            </a>
+            <!-- 4. 质保书（橙色） -->
+            <a href="https://file.yinglisolar.com/2025/07/18/1752826657854.pdf" target="_blank" class="icon-link">
+                <div class="icon-item">
+                    <div class="icon">📜</div>
+                    <span class="lang-text" data-zh="质保书" data-en="Warranty Certificate">质保书</span>
+                </div>
+            </a>
+        </div>
+        <!-- 组件信息 -->
+        <div class="section-title lang-text" data-zh="组件信息" data-en="Module Information">组件信息</div>
+        <div class="anti-counterfeit">
+            <div class="anti-item">
+                <span class="anti-label lang-text" data-zh="产品名称" data-en="Product Name">产品名称</span>
+                <span class="anti-value lang-text" data-zh="太阳能光伏组件" data-en="Solar PV Module">太阳能光伏组件</span>
+            </div>
+            <div class="anti-item">
+                <span class="anti-label lang-text" data-zh="组件型号" data-en="Module Model">组件型号</span>
+                <span class="anti-value">YLxxxCF66 i/2 </span>
+            </div>
+            <div class="anti-item">
+                <span class="anti-label lang-text" data-zh="组件尺寸" data-en="Module Dimensions">组件尺寸</span>
+                <span class="anti-value">2382 mm / 1134 mm / 30 mm</span>
+            </div>
+            <div class="anti-item">
+                <span class="anti-label lang-text" data-zh="组件重量" data-en="Module Weight">组件重量</span>
+                <span class="anti-value">32.0kg</span>
+            </div>
+        </div>
+        <!-- STC -->
+        <div class="section-title lang-text" data-zh="STC电气参数" data-en="STC Electrical Parameters">STC电气参数</div>
+        <div class="electrical-params">
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="最大功率(Pmax)" data-en="Maximum Power (Pmax)">最大功率(Pmax)</span>
+                <span class="param-value">645W</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="峰值功率电压(Vmp)" data-en="Voltage at Max Power (Vmp)">峰值功率电压(Vmp)</span>
+                <span class="param-value">41.96V</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="峰值功率电流(Imp)" data-en="Current at Max Power (Imp)">峰值功率电流(Imp)</span>
+                <span class="param-value">15.37A</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="开路电压(Voc)" data-en="Open Circuit Voltage (Voc)">开路电压(Voc)</span>
+                <span class="param-value">49.98V</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="短路电流(Isc)" data-en="Short Circuit Current (Isc)">短路电流(Isc)</span>
+                <span class="param-value">16.39A</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="功率公差" data-en="Power Tolerance">功率公差</span>
+                <span class="param-value">0~+3%</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="最大系统电压" data-en="Maximum System Voltage">最大系统电压</span>
+                <span class="param-value">1500V</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="STC：" data-en="STC：">STC：</span>
+                <span class="param-value">AM=1.5,E=1000W/㎡,Tc=25℃</span>
+            </div>
+        </div>
+        <!-- BNPI电气参数 -->
+        <div class="section-title lang-text" data-zh="BNPI电气参数" data-en="BNPI Electrical Parameters">BNPI电气参数</div>
+        <div class="module-info">
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="最大功率(Pmax)" data-en="Maximum Power (Pmax)">最大功率(Pmax)</span>
+                <span class="param-value">715W</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="峰值功率电流(Imp)" data-en="Current at Max Power (Imp)">峰值功率电流(Imp)</span>
+                <span class="param-value">17.03A</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="开路电压(Voc)" data-en="Open Circuit Voltage (Voc)">开路电压(Voc)</span>
+                <span class="param-value">49.98V</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="短路电流(Isc)" data-en="Short Circuit Current (Isc)">短路电流(Isc)</span>
+                <span class="param-value">18.16A</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="功率公差" data-en="Power Tolerance">功率公差</span>
+                <span class="param-value">0~+3%</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="最大系统电压" data-en="Maximum System Voltage">最大系统电压</span>
+                <span class="param-value">1500V</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="最大熔丝电流" data-en="Maximum Fuse Current">最大熔丝电流</span>
+                <span class="param-value">30A</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="标准工作温度" data-en="Standard Operating Temperature">标准工作温度</span>
+                <span class="param-value">-40℃~+85℃</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label lang-text" data-zh="BNPI：" data-en="BNPI：">BNPI：</span>
+                <span class="param-value">
+                    AM=1.5,Tc=25℃，<br>
+                    E_front=1000W/㎡,E_back=135W/㎡
+                </span>
+            </div>
+        </div>
+        <!-- 公司信息 -->
+        <div class="section-title lang-text" data-zh="公司信息" data-en="Company Information">公司信息</div>
+        <div class="company-info">
+            <p class="lang-text" data-zh="英利发展有限公司" data-en="Yingli Development Co., Ltd.">英利发展有限公司</p>
+            <p class="lang-text" data-zh="地址：河北省保定市朝阳北大街3399号" data-en="Address: No. 3399 Chaoyang North Street, Baoding City, Hebei Province">地址：河北省保定市朝阳北大街3399号</p>
+            <p class="lang-text" data-zh="邮编：071051" data-en="Postal Code: 071051">邮编：071051</p>
+            <p class="lang-text" data-zh="Hotline：+86-312-892216" data-en="Hotline：+86-312-892216">Hotline：+86-312-892216</p>
+            <p class="lang-text" data-zh="FAX：+86-312-8631900" data-en="FAX：+86-312-8631900">FAX：+86-312-8631900</p>
+            <p><a href="http://www.yinglisolar.com" target="_blank">www.yinglisolar.com</a></p>
+        </div>
+        <!-- 标识信息 - 移除保存按钮 -->
+        <div class="section-title lang-text" data-zh="标识信息" data-en="Logo Information">标识信息</div>
+        <div class="cert-info">
+            <div class="cert-logo">
+                <!-- 禁止丢弃图标 -->
+                <img src="C:\Users\33474\Desktop\yingli\yingliwangye7.0\huishou.png" alt="禁止丢弃" class="lang-text" data-zh="禁止丢弃" data-en="Do Not Discard">
+                <!-- CE认证图标 -->
+                <img src="C:\Users\33474\Desktop\yingli\yingliwangye7.0\CE.png" alt="CE认证" class="lang-text" data-zh="CE认证" data-en="CE Certification">
+                <!-- TUV SUD认证图标 -->
+                <img src="C:\Users\33474\Desktop\yingli\yingliwangye7.0\TUV.png" alt="TUV SUD认证" class="lang-text" data-zh="TUV SUD认证" data-en="TUV SUD Certification">
+                <!-- 包装标识 -->
+                <img src="C:\Users\33474\Desktop\yingli\yingliwangye7.0\jinggao.png" alt="包装标识" class="lang-text" data-zh="包装标识" data-en="Packaging Logo">
+                <!-- 防触电标识 -->
+                <img src="C:\Users\33474\Desktop\yingli\yingliwangye7.0\jueyuan.png" alt="防触电标识" class="lang-text" data-zh="防触电标识" data-en="Electric Shock Protection Logo">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 定义当前语言状态，默认中文
+        let currentLang = 'zh';
+        
+        // 获取语言切换按钮和所有需要切换语言的元素
+        const langSwitchBtn = document.getElementById('langSwitch');
+        const langTextElements = document.querySelectorAll('.lang-text');
+
+        // 语言切换函数
+        function switchLanguage() {
+            // 切换语言状态
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            
+            // 更新切换按钮显示文本
+            langSwitchBtn.textContent = currentLang === 'zh' ? '中文 / EN' : 'Chinese / 英文';
+            
+            // 遍历所有多语言元素，更新文本内容
+            langTextElements.forEach(element => {
+                const zhText = element.getAttribute('data-zh');
+                const enText = element.getAttribute('data-en');
+                // 更新元素文本（如果是img标签则更新alt属性）
+                if (element.tagName === 'IMG') {
+                    element.alt = currentLang === 'zh' ? zhText : enText;
+                } else {
+                    element.textContent = currentLang === 'zh' ? zhText : enText;
+                }
+            });
+
+            // 更新页面title
+            document.title = currentLang === 'zh' ? '英利发展' : 'Yingli Development';
+        }
+
+        // 给语言切换按钮绑定点击事件
+        langSwitchBtn.addEventListener('click', switchLanguage);
+    </script>
+</body>
+</html>
